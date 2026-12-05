@@ -95,6 +95,20 @@
       "allowedVersions": "/^9\\.7(\\.|$)/"
     },
     {
+      "description": "MySQL: Auch ein Wechsel der Linie als Minor-Update (z.B. 9.7 -> 9.8) schreibt das Datenverzeichnis um. Nicht automatisch mergen, nur im Dependency Dashboard anbieten wie eine Hauptversion.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "mysql"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
       "matchManagers": [
         "github-actions"
       ],
