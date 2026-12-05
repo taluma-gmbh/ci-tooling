@@ -106,7 +106,13 @@
         "minor"
       ],
       "automerge": false,
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": true,
+      "labels": [
+        "MAJOR-UPDATE"
+      ],
+      "reviewers": [
+        "team:renovate-reviewer"
+      ]
     },
     {
       "matchManagers": [
