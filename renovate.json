@@ -80,6 +80,21 @@
       "dependencyDashboardApproval": true
     },
     {
+      "description": [
+        "MySQL nur auf der LTS-Linie (derzeit 9.7), keine Innovation-Releases (z.B. 26.x).",
+        "Innovation-Releases bekommen Fixes nur bis zum naechsten Innovation-Release (wenige Monate), eine LTS jahrelang. Nach dem ersten Start mit einer neueren Version ist das Datenverzeichnis umgeschrieben, zurueck geht es praktisch nicht.",
+        "Renovate kann LTS und Innovation nicht unterscheiden (beides normale Versionsnummern), deshalb steht hier die aktuelle LTS-Linie fest.",
+        "Neue LTS: Der monatliche Versionsbericht (taluma-cluster, infra/versions.py) vergleicht die Tags mysql:lts und mysql:9.7. Zeigt lts auf eine neue Linie, steht dort unter 'Zu tun', diese Zeile anzupassen. Danach bietet Renovate das Update wie jede DB-Hauptversion im Dashboard an."
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "mysql"
+      ],
+      "allowedVersions": "/^9\\.7(\\.|$)/"
+    },
+    {
       "matchManagers": [
         "github-actions"
       ],
