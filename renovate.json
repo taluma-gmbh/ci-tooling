@@ -81,10 +81,10 @@
     },
     {
       "description": [
-        "MySQL nur auf der LTS-Linie (derzeit 9.7), keine Innovation-Releases (z.B. 26.x).",
+        "MySQL nur auf der LTS-Linie (allowedVersions unten), keine Innovation-Releases (z.B. 26.x).",
         "Innovation-Releases bekommen Fixes nur bis zum naechsten Innovation-Release (wenige Monate), eine LTS jahrelang. Nach dem ersten Start mit einer neueren Version ist das Datenverzeichnis umgeschrieben, zurueck geht es praktisch nicht.",
         "Renovate kann LTS und Innovation nicht unterscheiden (beides normale Versionsnummern), deshalb steht hier die aktuelle LTS-Linie fest.",
-        "Neue LTS: Der monatliche Versionsbericht (taluma-cluster, infra/versions.py) vergleicht die Tags mysql:lts und mysql:9.7. Zeigt lts auf eine neue Linie, steht dort unter 'Zu tun', diese Zeile anzupassen. Danach bietet Renovate das Update wie jede DB-Hauptversion im Dashboard an."
+        "Neue LTS: Der monatliche Versionsbericht (taluma-cluster, infra/versions.py) vergleicht den Tag mysql:lts mit der Linie in allowedVersions. Zeigt lts auf eine neue Linie, steht dort unter 'Zu tun', allowedVersions anzupassen. Danach bietet Renovate das Update wie eine DB-Hauptversion im Dashboard an."
       ],
       "matchDatasources": [
         "docker"
@@ -95,12 +95,13 @@
       "allowedVersions": "/^9\\.7(\\.|$)/"
     },
     {
-      "description": "MySQL: Auch ein Wechsel der Linie als Minor-Update (z.B. 9.7 -> 9.8) schreibt das Datenverzeichnis um. Nicht automatisch mergen, nur im Dependency Dashboard anbieten wie eine Hauptversion.",
+      "description": "MySQL und MariaDB: Auch ein Wechsel der Linie als Minor-Update (z.B. MySQL 9.7 -> 9.8, MariaDB 11.4 -> 11.8) schreibt das Datenverzeichnis um. Nicht automatisch mergen, nur im Dependency Dashboard anbieten wie eine Hauptversion. Bei Postgres ist ein Linienwechsel ohnehin ein Major-Update.",
       "matchDatasources": [
         "docker"
       ],
       "matchPackageNames": [
-        "mysql"
+        "mysql",
+        "mariadb"
       ],
       "matchUpdateTypes": [
         "minor"
