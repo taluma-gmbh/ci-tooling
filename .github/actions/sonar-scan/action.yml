@@ -151,7 +151,7 @@ runs:
         echo "Scanner-Argumente ($mode): $args"
 
     # Server-Fassung im Cache-Schlüssel: die Plugin-Jars in ~/.sonar/cache passen nicht über ein
-    # SonarQube-Upgrade. Antwortet der Server nicht, steht «unknown» im Schlüssel.
+    # SonarQube-Upgrade. Antwortet der Server nicht («unknown»), läuft der Scan ohne Cache.
     - name: Fassung des SonarQube-Servers
       id: sonar-server
       if: steps.decide.outputs.scanned == 'true' && inputs.cache == 'true'
@@ -163,12 +163,13 @@ runs:
         echo "version=$(sonar_server_version "$SONAR_HOST_URL")" >> "$GITHUB_OUTPUT"
 
     - name: SonarQube-Scanner zwischenspeichern
-      if: steps.decide.outputs.scanned == 'true' && inputs.cache == 'true'
+      if: >-
+        steps.decide.outputs.scanned == 'true' && inputs.cache == 'true'
+        && steps.sonar-server.outputs.version != 'unknown'
       uses: actions/cache@v6
       with:
         path: ~/.sonar/cache
         key: ${{ runner.os }}-sonar-${{ steps.sonar-server.outputs.version }}
-        restore-keys: ${{ runner.os }}-sonar-
 
     - name: SonarQube-Scan
       if: steps.decide.outputs.scanned == 'true' && steps.decide.outputs.scanner_mode == 'cli'

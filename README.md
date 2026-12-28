@@ -38,8 +38,8 @@ deshalb keine internen Adressen, auch nicht in Beispielen.
 Die Aktion entscheidet selbst, ob gescannt wird: Läufe von `renovate[bot]` und
 `dependabot[bot]` sowie `skip: "true"` überspringen alles inklusive Cache-Schritt.
 Pull Requests werden mit `sonar.pullrequest.*` analysiert, alle anderen Refs mit
-`sonar.branch.name` — die `if:`-Bedingung und diese Parameter gehören nicht mehr ins
-Verbraucherrepos.
+`sonar.branch.name`. Verbraucherrepos brauchen dafür weder eine eigene `if:`-Bedingung noch
+diese Parameter.
 
 ### Defaults
 
@@ -65,8 +65,8 @@ in `HttpConfig` der `sonar-scanner-java-library`, gesetzt wird deshalb ausschlie
 Der Scanner-Cache liegt unter `~/.sonar/cache` und enthält die Plugin-Jars des Servers. Sein
 Schlüssel trägt deshalb die Serverfassung aus `GET /api/server/version`: nach einem SonarQube-Upgrade
 zöge ein Schlüssel ohne Fassung die Jars der alten Fassung wieder her, und der Scan scheitert an
-Dateien, auf die der Run keinen Einfluss hat. Antwortet der Server nicht, steht `unknown` im Schlüssel —
-dann fehlt der Cache-Treffer, aber der Lauf läuft wie zuvor.
+Dateien, auf die der Run keinen Einfluss hat. Antwortet der Server nicht (`unknown`), läuft der Scan ohne
+Cache: ein Schlüssel `unknown` zöge sonst die Jars einer früheren Fassung wieder her.
 
 ### Quality-Gate-Policy
 
@@ -209,8 +209,8 @@ nicht gegen den Server, sie lintet nur die Action und testet die Argument-Berech
 ## Versionierung und Konsum
 
 - `main` ist die einzige Release-Branch. `semantic-release` erzeugt aus Conventional Commits
-  Versions-Tags (`v1.2.3`) und einen GitHub-Release, danach zieht die `Release`-Pipeline den
-  Major-Tag (`v1`) auf den neuen Commit.
+  Versions-Tags (`v1.2.3`) und einen GitHub-Release, danach zieht der Job `release` in
+  `.github/workflows/ci.yml` den Major-Tag (`v1`) auf den neuen Commit.
 - Verbraucherrepos verankern sich auf den Major-Tag: `@v1`. Brechende Änderungen erscheinen
   als `v2` und werden nicht automatisch angenommen.
 - Renovate öffnet in den Verbraucherrepos Update-PRs für die `uses:`-Zeile, sobald hier ein
@@ -248,12 +248,12 @@ Wichtig dabei:
 
 ## Dieses Repo hält sich selbst aktuell
 
-- `renovate.json` erweitert `github>taluma-gmbh/renovate-config`, damit gelten dieselben
-  Regeln wie überall (Automerge für minor/patch nach Reifezeit, Major von Hand).
+- `renovate.json` ist eine Kopie von `taluma-gmbh/renovate-config` (`default.json`), damit
+  gelten dieselben Regeln wie überall (Automerge für minor/patch nach Reifezeit, Major von
+  Hand). Ein `extends` auf die Vorlage geht nicht: Dieses Repo ist öffentlich und kann die
+  private Vorlage nicht lesen. Änderungen an der Vorlage deshalb hier nachziehen.
 - Renovate aktualisiert hier die `uses:`-Zeilen der Fremd-Actions
   (`SonarSource/sonarqube-scan-action`, `actions/*`) und `semantic-release` aus `package.json`.
-- Für die private geteilte Config wird ein Repository-Secret `RENOVATE_TOKEN` mit Leserechten
-  auf `taluma-gmbh/renovate-config` benötigt — genau wie in den anderen Repos.
 
 ## Entwicklung
 
@@ -262,7 +262,7 @@ bash test/sonar-args.test.sh
 ```
 
 Die CI führt zusätzlich `actionlint` und `shellcheck` in Docker aus. Logik der Action bleibt in
-`sonar-args.sh`, weil sie dort testbar ist; `action.yml` enthält nur noch Assembly.
+`sonar-args.sh`, weil sie dort testbar ist; `action.yml` enthält nur die Verdrahtung.
 
 ## Roadmap
 
