@@ -30,8 +30,7 @@ jobs:
       - name: Argument-Logik testen
         run: bash test/sonar-args.test.sh
 
-  # Release erst, wenn auf main actionlint, shellcheck und die Argument-Tests grün sind: Der
-  # Major-Tag wird sofort von allen Repos genutzt, die die Aktion mit @v1 einbinden.
+  # Release erst nach grünem quality-Job: alle Repos mit @v1 nutzen den Major-Tag sofort.
   release:
     name: Version_taggen
     needs: quality
@@ -59,9 +58,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm exec semantic-release
 
-      # semantic-release betrachtet einen gesetzten Tag als veröffentlicht. Scheitert der Lauf
-      # nach dem Tag-Setzen (beobachtet: remote rejected für refs/notes/semantic-release-*),
-      # bleibt ein Tag ohne GitHub-Release zurück und kein Folgellauf repariert das.
+      # semantic-release hält einen gesetzten Tag für veröffentlicht. Scheitert der Lauf danach
+      # (z. B. remote rejected für refs/notes/semantic-release-*), repariert kein Folgelauf den Release.
       - name: GitHub-Release für Tag sicherstellen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
