@@ -168,7 +168,6 @@ runs:
       with:
         path: ~/.sonar/cache
         key: ${{ runner.os }}-sonar-${{ steps.sonar-server.outputs.version }}
-        restore-keys: ${{ runner.os }}-sonar-
 
     - name: SonarQube-Scan
       if: steps.decide.outputs.scanned == 'true' && steps.decide.outputs.scanner_mode == 'cli'
