@@ -103,7 +103,8 @@ chmod +x "$mvn_stub_dir/mvn"
 # Token und Host stehen wie im echten Lauf in der Umgebung, damit der Test zeigt, dass sie nicht in
 # die Kommandozeile durchgereicht werden.
 mvn_argv() {
-  # local -x statt Subshell: shellcheck sieht die PATH-Änderung sonst als Verlust über eine Klammergruppe.
+  # local -x statt Subshell: die Umgebung gilt nur für diesen Aufruf, ohne dass shellcheck einen
+  # Verlust über eine Klammergruppe meldet.
   local -x PATH="$mvn_stub_dir:$PATH"
   local -x SONAR_TOKEN=squ_stub SONAR_HOST_URL=https://sonar.example
   maven_scan "$1"

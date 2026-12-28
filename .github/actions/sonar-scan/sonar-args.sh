@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Wird von .github/actions/sonar-scan/action.yml und von test/sonar-args.test.sh genutzt.
 
-# Bot-Absender bringen keine neuen Codeilen; deren Läufe scannen nicht.
+# skip=true und Absender aus skip_actors scannen nicht: deren Läufe bringen keine neuen Codezeilen.
 should_scan() {
   local actor="$1" skip="$2" skip_actors="$3" entry
   if [ "$skip" = "true" ]; then
@@ -52,6 +52,8 @@ scope_args() {
 # PREVIOUS_VERSION zurück, und alter Code aus main gilt als neuer Code des Vorschau-Branches.
 # Pull Requests bringen die Referenz über sonar.pullrequest.base. sonar.referenceBranch ignoriert
 # SonarQube (verifiziert an 26.10: New-Code-Definition bleibt PREVIOUS_VERSION).
+# Liest SONAR_EVENT, SONAR_BRANCH, SONAR_PR_NUMBER, SONAR_PR_HEAD, SONAR_PR_BASE, SONAR_VERSION,
+# SONAR_TIMEOUT, SONAR_GATE_WAIT, SONAR_REFERENCE_BRANCH und SONAR_EXTRA_ARGS aus der Umgebung.
 scanner_args() {
   local event="${SONAR_EVENT:-}" branch="${SONAR_BRANCH:-}" out
   out="$(scope_args "$event" "$branch" "${SONAR_PR_NUMBER:-}" "${SONAR_PR_HEAD:-}" "${SONAR_PR_BASE:-}")"
