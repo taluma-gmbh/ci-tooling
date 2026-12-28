@@ -65,8 +65,8 @@ in `HttpConfig` der `sonar-scanner-java-library`, gesetzt wird deshalb ausschlie
 Der Scanner-Cache liegt unter `~/.sonar/cache` und enthält die Plugin-Jars des Servers. Sein
 Schlüssel trägt deshalb die Serverfassung aus `GET /api/server/version`: nach einem SonarQube-Upgrade
 zöge ein Schlüssel ohne Fassung die Jars der alten Fassung wieder her, und der Scan scheitert an
-Dateien, auf die der Run keinen Einfluss hat. Antwortet der Server nicht, steht `unknown` im Schlüssel —
-dann fehlt der Cache-Treffer, aber der Lauf läuft wie zuvor.
+Dateien, auf die der Run keinen Einfluss hat. Antwortet der Server nicht (`unknown`), läuft der Scan ohne
+Cache: ein Schlüssel `unknown` zöge sonst die Jars einer früheren Fassung wieder her.
 
 ### Quality-Gate-Policy
 
