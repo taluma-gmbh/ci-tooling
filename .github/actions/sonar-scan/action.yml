@@ -150,9 +150,8 @@ runs:
         echo "quality_gate_wait=$gate_wait" >> "$GITHUB_OUTPUT"
         echo "Scanner-Argumente ($mode): $args"
 
-    # Der Cache-Schlüssel trägt die Server-Fassung. ~/.sonar/cache hält die Plugin-Jars, und die
-    # passen nicht über ein SonarQube-Upgrade hinweg; der Rest geht als Treffer über die
-    # restore-keys. Fällt der Probe aus, steht «unknown» und der Lauf läuft wie zuvor.
+    # Server-Fassung im Cache-Schlüssel: die Plugin-Jars in ~/.sonar/cache passen nicht über ein
+    # SonarQube-Upgrade. Antwortet der Server nicht, steht «unknown» im Schlüssel.
     - name: Fassung des SonarQube-Servers
       id: sonar-server
       if: steps.decide.outputs.scanned == 'true' && inputs.cache == 'true'
@@ -180,10 +179,8 @@ runs:
       with:
         args: ${{ steps.decide.outputs.scanner_args }}
 
-    # Der Classpath kommt aus dem laufenden Build, deshalb mvn und nicht die Standalone-CLI.
-    # Token und Host stehen nur als Umgebungsvariablen des Schritts da; der Maven-Plugin liest
-    # SONAR_TOKEN und SONAR_HOST_URL dort. Auf der Kommandozeile wäre das Token im Prozessverzeichnis
-    # des Runners lesbar, und im Log stünde es trotz Maskierung als Argument.
+    # Token und Host nur als Umgebung, die das Maven-Plugin liest: als Argument wäre das Token im
+    # Prozessverzeichnis des Runners lesbar.
     - name: SonarQube-Scan (Maven)
       if: steps.decide.outputs.scanned == 'true' && steps.decide.outputs.scanner_mode == 'maven'
       shell: bash
